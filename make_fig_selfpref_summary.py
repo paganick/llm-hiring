@@ -123,12 +123,14 @@ def limits(pts, pad=0.5):
     return (*rng(xs), *rng(ys))
 
 
-def make(cond):
+def make(cond, compact=False):
+    """compact=True: a shorter layout (same panels) for the two-column PNAS page."""
     cl = cond == "cl"
     feats = FEATURES if cl else FEATURES_CVCL
-    fig = plt.figure(figsize=(ps.FULL_WIDTH, 5.5))
-    outer = fig.add_gridspec(2, 1, height_ratios=[2.05, 1.1], hspace=0.42)
-    top = outer[0].subgridspec(2, 1, hspace=0.28)
+    H, ratios, hs_out, hs_top = (4.75, [2.05, 0.98], 0.56, 0.2) if compact else (5.5, [2.05, 1.1], 0.42, 0.28)
+    fig = plt.figure(figsize=(ps.FULL_WIDTH, H))
+    outer = fig.add_gridspec(2, 1, height_ratios=ratios, hspace=hs_out)
+    top = outer[0].subgridspec(2, 1, hspace=hs_top)
     bot = outer[1].subgridspec(1, 2, wspace=0.32)
     ax_a, ax_b = fig.add_subplot(top[0]), fig.add_subplot(top[1])
     ax_c, ax_d = fig.add_subplot(bot[0]), fig.add_subplot(bot[1])
@@ -157,6 +159,8 @@ def make(cond):
         "Gemini 3 Flash": (-3, -8, "right"), "Gemini 3.5 Flash": (4, 0, "left"),
         "DeepSeek V4 Flash": (0, 8, "center"), "DeepSeek V3.2": (0, 8, "center"),
         "Claude Sonnet 4.6": (0, 7, "center"), "Claude Haiku 4.5": (-5, -1, "right")}
+    if compact and cl:   # shorter panels: move the labels that would otherwise collide
+        off_c.update({"Claude Sonnet 4.6": (-5, 0, "right"), "GPT-4o mini": (-5, 4, "right")})
     quadrant_panel(ax_c, pts_c, (-0.36, 0.34, -0.26, 0.16) if cl else limits(pts_c), off_c,
                    "Mean preference received\n(sum of panel a)",
                    "Net self-preference\n(sum of panel b)", "c")
@@ -175,7 +179,8 @@ def make(cond):
             "GPT-4o mini": (-5, 0, "right"), "Gemini 3.5 Flash": (3, 7, "right"),
             "Gemini 3 Flash": (0, -7, "center"), "DeepSeek V3.2": (0, 7, "center"),
             "Claude Sonnet 4.6": (6, 3, "left"),
-            "GPT-5 mini": (2, 7, "left"), "Claude Haiku 4.5": (6, -7, "center"), "GPT-5": (0, -7, "center")},
+            "GPT-5 mini": (2, 7, "left"), "Claude Haiku 4.5": (6, -7, "center"), "GPT-5": (0, -7, "center"),
+            **({"GPT-4o mini": (-5, 5, "right")} if compact else {})},
             "Mean gap from other evaluators\n(raw scores)", "Own gap minus others'\n(raw scores)", "d",
             ring=("deepseek-v4-flash", "claude-4.6-sonnet"))
         # the two overlapping models are drawn as one split dot, half in each colour
@@ -188,7 +193,7 @@ def make(cond):
         quadrant_panel(ax_d, pts_d, limits(pts_d), None,
                        "Mean gap from other evaluators\n(raw scores)", "Own gap minus others'\n(raw scores)", "d")
 
-    suffix = "" if cl else "_cvcl"
+    suffix = ("" if cl else "_cvcl") + ("_compact" if compact else "")
     pd.DataFrame(raw, columns=["writer", "net_self_raw", "others_mean_gap"]).to_csv(
         os.path.join(OUT, f"self_pref_summary{suffix}_raw.csv"), index=False)
     pd.concat([pivot(received).assign(part="received"), pivot(relative).assign(part="self")]).to_csv(
@@ -200,5 +205,10 @@ def make(cond):
 
 
 if __name__ == "__main__":
-    make("cl")
-    make("cvcl")
+    import sys
+    if "--pnas" in sys.argv:   # shorter versions for the PNAS submission
+        make("cl", compact=True)
+        make("cvcl", compact=True)
+    else:
+        make("cl")
+        make("cvcl")
