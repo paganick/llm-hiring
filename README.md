@@ -46,15 +46,19 @@ against what the paper embeds; `--sync` copies changed figures in.
 
 ## Data
 
-The raw inputs are not in this repository:
+The raw inputs are not in this repository, except the generated cover letters:
 
 - **CVs and job descriptions**: public Kaggle datasets (Resume Dataset; job
   descriptions dataset), cited in the paper. Expected at `raw_datasets/`
   (`resume_data.csv`, `job_desc_data.csv`) and, after selection, `dataset/`.
 - **NRC-VAD lexicon v2.1**: `raw_datasets/NRC-VAD-Lexicon-v2.1.txt`
   (download from the NRC website; research licence).
-- **Generated cover letters** (`output_cl/`) and **raw evaluator outputs**:
-  available from the corresponding author.
+- **Raw evaluator outputs** (full model responses): available from the
+  corresponding author.
+
+The **5,500 generated cover letters** (11 writers × 50 CVs × 10 jobs) are in
+`cover_letters.zip`. Unzipping it gives `output_cl/<job>/<writer>_cover_letter_cv<i>.txt`,
+the layout the scripts expect.
 
 In the authors' working copy these sit in `../data/` and are linked into
 the repo as `raw_datasets`, `dataset`, `output_cl` (gitignored).
