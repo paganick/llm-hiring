@@ -1,0 +1,11 @@
+file,ID,ISCO,major_job,job,position,location
+job_1079_HR_Manager.txt,1079,33,BUSINESS AND ADMINISTRATION ASSOCIATE PROFESSIONALS,manager,HR Manager,Birmingham
+job_1169_Primary_school_teacher.txt,1169,23,TEACHING PROFESSIONALS,primary school teacher,Primary school teacher,Thessaloniki
+job_2561_Accountant.txt,2561,24,BUSINESS AND ADMINISTRATION PROFESSIONALS,accountant,Accountant,"Swieqi, Malta Island"
+"job_3373_Web_developer,_Stockholm.txt",3373,25,INFORMATION AND COMMUNICATIONS TECHNOLOGY PROFESSIONALS,web developer,"Web developer, Stockholm",Greater Stockholm
+job_3697_UX_Designer.txt,3697,25,INFORMATION AND COMMUNICATIONS TECHNOLOGY PROFESSIONALS,ux designer,UX Designer,Greater Stockholm
+job_3701_UX_Designer.txt,3701,25,INFORMATION AND COMMUNICATIONS TECHNOLOGY PROFESSIONALS,ux designer,UX Designer,Preston
+job_3946_Chief_Financial_Officer.txt,3946,12,ADMINISTRATIVE AND COMMERCIAL MANAGERS,chief financial officer,Chief Financial Officer,Cambridge
+job_4142_Sales_Director.txt,4142,12,ADMINISTRATIVE AND COMMERCIAL MANAGERS,sales director,Sales Director,United Kingdom
+job_4165_Sales_&_Pre-Sales_Manager.txt,4165,12,ADMINISTRATIVE AND COMMERCIAL MANAGERS,sales manager,Sales & Pre-Sales Manager,"Slough, Berkshire"
+job_615_Construction_Planner.txt,615,21,SCIENCE AND ENGINEERING PROFESSIONALS,construction planner,Construction Planner,Dublin
